@@ -1,0 +1,116 @@
+$accent: #f0a500;
+$dark-card: rgba(28, 28, 48, 0.98);
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+  padding-top: 40px;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 700px; // Збільшено для більш прямокутного вигляду
+  padding: 35px 45px;
+  border-radius: 12px; // Більш гострі кути для прямокутності
+  box-sizing: border-box;
+
+  .profile-header {
+    text-align: left; // Заголовок зліва (опційно, для прямокутного стилю)
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 20px;
+
+    .avatar-circle {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, #2c2c44, #121221);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: $accent;
+      font-weight: 800;
+      border: 2px solid rgba($accent, 0.3);
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      h2 { margin: 0; color: white; font-size: 1.5rem; }
+      .subtitle { color: #888; font-size: 0.85rem; margin: 2px 0 0 0; }
+    }
+  }
+}
+
+.input-group {
+  margin-bottom: 22px;
+  label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #666;
+    margin-bottom: 8px;
+    letter-spacing: 1.2px;
+  }
+  .input-wrapper {
+    position: relative;
+    i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 18px;
+    }
+    input, textarea {
+      width: 100%;
+      height: 100%; 
+      padding: 0; 
+      margin: 0;
+      padding: 12px 15px 12px 45px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      color: white;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      transition: 0.3s;
+      &:focus { border-color: $accent; outline: none; background: rgba(255,255,255,0.06); }
+    }
+    &.textarea-wrapper i { top: 18px; transform: none; }
+    textarea { resize: none; font-family: inherit; }
+  }
+}
+
+.profile-footer {
+  display: flex;
+  justify-content: flex-end; // Кнопка справа
+  margin-top: 10px;
+}
+
+.btn-save {
+  width: auto; // Прибираємо 100% ширину
+  min-width: 180px;
+  background: $accent;
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba($accent, 0.3);
+  }
+}

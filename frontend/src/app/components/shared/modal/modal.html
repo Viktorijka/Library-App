@@ -1,0 +1,19 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-card glass-card" (click)="$event.stopPropagation()">
+    <div class="modal-icon" [ngClass]="type">
+      <i class="material-icons" *ngIf="type === 'warning'">info</i>
+      <i class="material-icons" *ngIf="type === 'danger'">delete_forever</i>
+      <i class="material-icons" *ngIf="type === 'success'">check_circle</i>
+    </div>
+    
+    <h3>{{ title }}</h3>
+    <p>{{ message }}</p>
+
+    <div class="modal-actions">
+      <button *ngIf="showCancel" class="btn-secondary" (click)="onClose()">Cancel</button>
+      <button class="btn-main" [ngClass]="type" (click)="onConfirm()">
+        {{ confirmText || (type === 'danger' ? 'Delete' : 'Got it') }}
+      </button>
+    </div>
+  </div>
+</div>

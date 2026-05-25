@@ -1,0 +1,63 @@
+<div class="auth-page">
+  <!-- Фоновий шар -->
+  <div class="bg-overlay"></div>
+
+  <div class="auth-card glass-card">
+    <div class="auth-header">
+      <div class="auth-icon">
+        <i class="material-icons">{{ isLoginMode ? 'lock' : 'person_add' }}</i>
+      </div>
+      <h2>{{ isLoginMode ? 'My library' : 'Registration' }}</h2>
+      <p>{{ isLoginMode ? 'Log in to your account' : 'Create a new account' }}</p>
+    </div>
+
+    <div class="auth-form">
+      <div class="input-group" *ngIf="!isLoginMode">
+        <label>FULL NAME</label>
+        <div class="input-wrapper">
+          <i class="material-icons">badge</i>
+          <input type="text" [(ngModel)]="credentials.full_name" placeholder="John Doe">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>EMAIL</label>
+        <div class="input-wrapper">
+          <i class="material-icons">email</i>
+          <input type="email" [(ngModel)]="credentials.email" placeholder="your@email.com">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <div class="input-wrapper">
+          <i class="material-icons">vpn_key</i>
+          <input type="password" [(ngModel)]="credentials.password" placeholder="••••••••">
+        </div>
+      </div>
+
+      <button class="btn-submit" (click)="onLogin()">
+        {{ isLoginMode ? 'Log in' : 'Sign up' }}
+      </button>
+
+      <div class="auth-footer">
+        <p>
+          {{ isLoginMode ? "Don't have an account?" : 'Already have an account?'  }}
+          <span class="toggle-link" (click)="toggleMode()">
+            {{ isLoginMode ? 'Register' : 'Log in' }}
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальне вікно сповіщень -->
+<app-modal
+  [isOpen]="modalConfig.isOpen"
+  [title]="modalConfig.title"
+  [message]="modalConfig.message"
+  [type]="modalConfig.type"
+  (close)="modalConfig.isOpen = false"
+  (confirm)="modalConfig.isOpen = false">
+</app-modal>

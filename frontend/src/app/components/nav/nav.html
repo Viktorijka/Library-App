@@ -1,0 +1,35 @@
+<nav class="navbar glass-nav" *ngIf="auth.isLoggedIn()">
+  <div class="nav-container">
+    <!-- Логотип -->
+    <div class="brand" routerLink="/library">
+      <div class="logo-icon">
+        <i class="material-icons">auto_stories</i>
+      </div>
+      <span class="logo-text">Library<span>Manager</span></span>
+    </div>
+
+    <!-- Посилання -->
+    <div class="menu-links">
+      <a routerLink="/library" routerLinkActive="active" class="nav-link">
+        <i class="material-icons">dashboard</i>
+        <span>Library</span>
+      </a>
+      <a routerLink="/authors" routerLinkActive="active" class="nav-link">
+        <i class="material-icons">groups</i>
+        <span>Authors</span>
+      </a>
+      <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+        <i class="material-icons">account_circle</i>
+        <span>Profile</span>
+      </a>
+    </div>
+
+    <!-- Кнопка виходу -->
+    <div class="nav-actions">
+      <button class="logout-btn" (click)="auth.logout()">
+        <i class="material-icons">logout</i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </div>
+</nav>

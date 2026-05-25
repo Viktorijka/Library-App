@@ -1,0 +1,123 @@
+<div class="container">
+  <div class="lib-header">
+    <div class="search-section">
+      <div class="search-bar">
+        <i class="material-icons">search</i>
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilter()" placeholder="Search by book or author...">
+      </div>
+      
+      <select class="status-filter" [(ngModel)]="statusFilter" (change)="applyFilter()">
+        <option value="All">All statuses</option>
+        <option value="New">New</option>
+        <option value="Reading">Reading</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="header-actions">
+      <button (click)="exportPdf()" class="btn-export">
+        <i class="material-icons">picture_as_pdf</i> Export
+      </button>
+      <button (click)="openAddModal()" class="btn-add">
+        <i class="material-icons">add</i> Add book
+      </button>
+    </div>
+  </div>
+
+  <div class="books-table glass-card">
+    <table>
+      <thead>
+        <tr>
+          <th>TITLE</th>
+          <th>AUTHOR</th>
+          <th>PAGES</th>
+          <th>STATUS</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of filteredBooks">
+          <td><div class="book-title">{{ book.title }}</div></td>
+          <td><span class="author-name">{{ book.author_name }}</span></td>
+          <td>{{ book.pages }} ст.</td>
+          <td><span [class]="'status-chip ' + book.status">{{ book.status }}</span></td>
+          <td class="table-actions">
+            <button (click)="editBook(book)"><i class="material-icons">edit</i></button>
+            <button class="del" (click)="deleteBook(book.id!)"><i class="material-icons">delete</i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Модальне вікно додавання/редагування книжки -->
+  <div class="modal-overlay" *ngIf="isBookModalOpen">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div class="icon-circle"><i class="material-icons">auto_stories</i></div>
+        <h2>{{ isEditing ? 'Edit book' : 'New book' }}</h2>
+        <button class="close-btn" (click)="closeBookModal()"><i class="material-icons">close</i></button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="input-group">
+          <label>BOOK TITLE</label>
+          <div class="input-wrapper">
+            <i class="material-icons">title</i>
+            <input type="text" [(ngModel)]="bookForm.title" placeholder="Наприклад: Тіні забутих предків">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>AUTHOR (Search)</label>
+          <div class="input-wrapper">
+            <i class="material-icons">person_search</i>
+            <input type="text" [(ngModel)]="authorSearchTerm" (input)="onAuthorInput()" placeholder="Почніть вводити ім'я...">
+            <div class="dropdown" *ngIf="showAuthorDropdown">
+              <div class="dropdown-item" *ngFor="let a of filteredAuthors" (click)="selectAuthor(a)">
+                {{ a.name }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group">
+            <label>PAGES</label>
+            <div class="input-wrapper">
+              <i class="material-icons">numbers</i>
+              <input type="number" [(ngModel)]="bookForm.pages">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>STATUS</label>
+            <div class="input-wrapper">
+              <i class="material-icons">segment</i>
+              <select [(ngModel)]="bookForm.status">
+                <option value="New">New</option>
+                <option value="Reading">Reading</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeBookModal()">Cancel</button>
+        <button class="btn-save" (click)="saveBook()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно сповіщень -->
+  <app-modal
+    [isOpen]="modalConfig.isOpen"
+    [title]="modalConfig.title"
+    [message]="modalConfig.message"
+    [type]="modalConfig.type"
+    [showCancel]="modalConfig.showCancel"
+    (confirm)="modalConfig.onConfirm(); modalConfig.isOpen = false"
+    (close)="modalConfig.isOpen = false">
+  </app-modal>
+</div>

@@ -1,0 +1,52 @@
+<div class="container profile-container">
+  <div class="glass-card profile-card">
+    <div class="profile-header">
+      <div class="avatar-circle">
+        {{ user.full_name ? user.full_name.charAt(0).toUpperCase() : 'U' }}
+      </div>
+      <h2>My profile</h2>
+    </div>
+
+    <div class="profile-body">
+      <div class="input-group">
+        <label>FULL NAME</label>
+        <div class="input-wrapper">
+          <i class="material-icons">badge</i>
+          <input type="text" [(ngModel)]="user.full_name" placeholder="What is your name?">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>EMAIL ADDRESS (@gmail.com)</label>
+        <div class="input-wrapper">
+          <i class="material-icons">email</i>
+          <input type="email" [(ngModel)]="user.email" placeholder="your@gmail.com">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>ABOUT ME (BIO)</label>
+        <div class="input-wrapper textarea-wrapper">
+          <i class="material-icons">description</i>
+          <textarea [(ngModel)]="user.bio" rows="3" placeholder="Tell us about your literary preferences..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Футер з кнопкою справа -->
+    <div class="profile-footer">
+      <button (click)="saveProfile()" class="btn-save">
+        <i class="material-icons">save</i>  Save changes
+      </button>
+    </div>
+  </div>
+
+  <app-modal
+    [isOpen]="modalConfig.isOpen"
+    [title]="modalConfig.title"
+    [message]="modalConfig.message"
+    [type]="modalConfig.type"
+    (close)="modalConfig.isOpen = false"
+    (confirm)="modalConfig.isOpen = false">
+  </app-modal>
+</div>

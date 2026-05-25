@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="header">
+    <div class="title-block">
+      <h1>Authors</h1>
+      <p>{{ authors.length }} authors in collection</p>
+    </div>
+    <button class="btn-add" (click)="openAddModal()">
+      <i class="material-icons">person_add</i> Add author
+    </button>
+  </div>
+
+  <!-- Список авторів -->
+  <div class="authors-grid">
+    <div class="glass-card author-card" *ngFor="let author of authors">
+      <div class="avatar">{{ author.name.charAt(0) }}</div>
+      <div class="info">
+        <h3>{{ author.name }}</h3>
+        <p class="subtitle">{{ author.country }} · {{ author.year }}</p>
+        <div class="books-count">
+          <i class="material-icons">menu_book</i> {{ author.book_count || 0 }} books
+        </div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn delete" (click)="deleteAuthor(author.id!)">
+          <i class="material-icons">delete_outline</i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно додавання -->
+  <div class="modal-overlay" *ngIf="isAddModalOpen">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div class="icon-circle"><i class="material-icons">person_add</i></div>
+        <h2>New Author</h2>
+        <button class="close-btn" (click)="closeAddModal()"><i class="material-icons">close</i></button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="input-group">
+          <label>FULL NAME</label>
+          <div class="input-wrapper">
+            <i class="material-icons">badge</i>
+            <input type="text" [(ngModel)]="newAuthor.name" placeholder="Наприклад: Леся Українка">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>BIRTH YEAR</label>
+          <div class="input-wrapper">
+            <i class="material-icons">event</i>
+            <input type="number" [(ngModel)]="newAuthor.year">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>COUNTRY</label>
+          <div class="input-wrapper">
+            <i class="material-icons">public</i>
+            <input type="text" [(ngModel)]="newAuthor.country" placeholder="Наприклад: Україна">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeAddModal()">Cancel</button>
+        <button class="btn-save" (click)="addAuthor()">Save author</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Вікно сповіщення -->
+  <app-modal
+    [isOpen]="modalConfig.isOpen"
+    [title]="modalConfig.title"
+    [message]="modalConfig.message"
+    [type]="modalConfig.type"
+    [showCancel]="modalConfig.showCancel"
+    (confirm)="modalConfig.onConfirm(); modalConfig.isOpen = false"
+    (close)="modalConfig.isOpen = false">
+  </app-modal>
+</div>
